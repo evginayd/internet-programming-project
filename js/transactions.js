@@ -1,5 +1,8 @@
 /* ===== TRANSACTIONS.JS ===== */
 
+const ITEMS_PER_PAGE = 10;
+let currentPage = 1;
+
 document.addEventListener('DOMContentLoaded', () => {
   initTransactionsPage();
 });
@@ -13,17 +16,23 @@ function initTransactionsPage() {
   initExport();
 }
 
-// ===== RENDER TRANSACTIONS =====
+// ===== RENDER TRANSACTIONS WITH PAGINATION =====
 function renderTransactions() {
   const tbody = document.getElementById('transactionsList');
   const countEl = document.getElementById('txCount');
   if (!tbody) return;
 
-  let transactions = getFilteredTransactions();
+  const allTransactions = getFilteredTransactions();
+  const totalItems = allTransactions.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
 
-  if (countEl) countEl.textContent = transactions.length;
+  // Keep current page in bounds
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
 
-  if (transactions.length === 0) {
+  if (countEl) countEl.textContent = totalItems;
+
+  if (totalItems === 0) {
     tbody.innerHTML = `
       <tr><td colspan="6">
         <div class="empty-state">
@@ -32,10 +41,15 @@ function renderTransactions() {
           <p>Change your filters or add a new transaction.</p>
         </div>
       </td></tr>`;
+    renderPagination(0, 1);
     return;
   }
 
-  tbody.innerHTML = transactions.map(t => `
+  // Slice for current page
+  const start = (currentPage - 1) * ITEMS_PER_PAGE;
+  const pageTransactions = allTransactions.slice(start, start + ITEMS_PER_PAGE);
+
+  tbody.innerHTML = pageTransactions.map(t => `
     <tr>
       <td>${formatDate(t.date)}</td>
       <td>
@@ -48,11 +62,68 @@ function renderTransactions() {
         ${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}
       </td>
       <td>
-        <button class="btn-icon" onclick="editTransaction('${t.id}')" title="Duzenle">&#9998;</button>
-        <button class="btn-icon" onclick="confirmDelete('${t.id}')" title="Sil" style="margin-left:0.25rem;">&#128465;</button>
+        <button class="btn-icon" onclick="editTransaction('${t.id}')" title="Edit">&#9998;</button>
+        <button class="btn-icon" onclick="confirmDelete('${t.id}')" title="Delete" style="margin-left:0.25rem;">&#128465;</button>
       </td>
     </tr>
   `).join('');
+
+  renderPagination(totalItems, totalPages);
+}
+
+// ===== PAGINATION =====
+function renderPagination(totalItems, totalPages) {
+  const container = document.getElementById('pagination');
+  if (!container) return;
+
+  if (totalItems <= ITEMS_PER_PAGE) {
+    container.innerHTML = '';
+    return;
+  }
+
+  let html = '';
+
+  // Previous button
+  html += `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&laquo;</button>`;
+
+  // Page numbers
+  const maxVisible = 5;
+  let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+  let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+  if (endPage - startPage < maxVisible - 1) {
+    startPage = Math.max(1, endPage - maxVisible + 1);
+  }
+
+  if (startPage > 1) {
+    html += `<button onclick="goToPage(1)">1</button>`;
+    if (startPage > 2) html += `<span class="page-info">...</span>`;
+  }
+
+  for (let i = startPage; i <= endPage; i++) {
+    html += `<button onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+  }
+
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) html += `<span class="page-info">...</span>`;
+    html += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+  }
+
+  // Next button
+  html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>&raquo;</button>`;
+
+  // Page info
+  const start = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const end = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+  html += `<span class="page-info">${start}-${end} of ${totalItems}</span>`;
+
+  container.innerHTML = html;
+}
+
+function goToPage(page) {
+  currentPage = page;
+  renderTransactions();
+  // Scroll to top of table
+  document.querySelector('.table-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ===== FILTER LOGIC =====
@@ -104,6 +175,7 @@ function initFilters() {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener(id === 'searchInput' ? 'input' : 'change', () => {
+        currentPage = 1;
         renderTransactions();
         updateTransactionStats();
       });
