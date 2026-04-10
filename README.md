@@ -26,32 +26,32 @@ A comprehensive personal finance tracker built with HTML5, CSS3, JavaScript, and
 ### Dashboard
 The main overview page displaying total balance, monthly income/expenses, savings rate, a 6-month income vs expense bar chart, category breakdown doughnut chart, and recent transactions.
 
-![Dashboard](screenshots/dashboard.png)
+<img width="1910" height="1424" alt="FireShot Capture 020 - FinanceTracker - Dashboard -  localhost" src="https://github.com/user-attachments/assets/6b8b8a99-b7f5-4e09-b3fe-4596c211a9e3" />
 
 ### Transactions
 Manage all income and expense transactions with search, filtering by type and category, sorting options, and CSV export functionality.
 
-![Transactions](screenshots/transactions.png)
+<img width="1910" height="1943" alt="FireShot Capture 021 - FinanceTracker - Transactions -  localhost" src="https://github.com/user-attachments/assets/329bf1f8-8899-4ad5-b629-255f54561b48" />
 
 ### Budget
 Set monthly budget limits per category and track spending with visual progress bars. Includes a horizontal bar chart comparing budget limits vs actual spending.
 
-![Budget](screenshots/budget.png)
+<img width="1910" height="2040" alt="FireShot Capture 022 - FinanceTracker - Budget -  localhost" src="https://github.com/user-attachments/assets/2cb532da-d674-439c-ab4d-f1c266fea665" />
 
 ### Savings Goals
 Create savings goals with sub-items (e.g., vacation with flight, hotel, car rental), add deposits over time, and track progress. Features confetti celebration when a goal is completed.
 
-![Savings](screenshots/savings.png)
+<img width="1910" height="1282" alt="FireShot Capture 023 - FinanceTracker - Savings -  localhost" src="https://github.com/user-attachments/assets/1f9ccb25-a64c-4d08-9213-71abc884aff2" />
 
 ### Statistics
 Detailed financial analytics with monthly income vs expense line chart, expense category pie chart, daily spending trend bar chart, income sources doughnut chart, and top expenses table.
 
-![Statistics](screenshots/statistics.png)
+<img width="1910" height="2211" alt="FireShot Capture 024 - FinanceTracker - Statistics -  localhost" src="https://github.com/user-attachments/assets/6ed19544-716a-4d98-8009-aefb9b4894aa" />
 
 ### Settings
 Customize the application with dark/light theme, currency selection, profile settings, and data management (import/export JSON, load sample data, clear all data).
 
-![Settings](screenshots/settings.png)
+<img width="1910" height="1066" alt="FireShot Capture 025 - FinanceTracker - Settings -  localhost" src="https://github.com/user-attachments/assets/318f723e-a7b1-4642-9437-e21d2a2069df" />
 
 ## How to Run
 
